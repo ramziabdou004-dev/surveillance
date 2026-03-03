@@ -1,0 +1,23 @@
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: mqtt
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+
+  frigate:
+    container_name: frigate
+    privileged: true # Nécessaire pour accéder à la webcam
+    restart: unless-stopped
+    image: ghcr.io/blakeblackshear/frigate:stable
+    shm_size: "128mb" # Mémoire pour le flux vidéo
+    devices:
+      - /dev/video0:/dev/video0 # Connecte ta webcam au conteneur
+    volumes:
+      - ./config:/config
+      - ./storage:/media/frigate
+    ports:
+      - "5000:5000"
+    environment:
+      FRIGATE_RTSP_PASSWORD: "password"

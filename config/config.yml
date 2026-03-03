@@ -1,0 +1,19 @@
+mqtt:
+  host: mqtt
+
+cameras:
+  ma_webcam:
+    ffmpeg:
+      inputs:
+        - path: /dev/video0 
+          roles:
+            - detect
+    detect:
+      enabled: True
+      width: 1280
+      height: 720
+      fps: 5
+    objects:
+      track:
+        - person 
+      
